@@ -29,13 +29,60 @@ class employee:
         self.__salary_status = salary_status
 
 class inventory:
-def __init__(self,stock):
-    self.stock = stock 
+    def __init__(self,stock):
+        self.stock = stock 
 
-def update(self,item,amount):
-    self.stcok[item]=self.stock.get(item,0)+amount
+    def update(self,item,amount):
+        self.stock[item]=self.stock.get(item,0)+amount
 
-def check(self,item):
-    return slef.stock.get(item,0)
+    def check(self,item):
+        return self.stock.get(item,0)
 
+class user:
+    def __init__(self,name):
+        self.name=name
+
+    def see_report(self):
+        return False
+
+class manager(user):
+    def see_report(self):
+        return True
+
+class cashier(user):
+    pass
+
+
+class finance:
+    def __init__(self,history):
+        self.history = history
+
+    def generate_report(self):
+        total = 0
+        for i in self.history:
+            if i["status"] =="paid":
+                total = total + i["total"]
+                return "Finance Report: Total Paid Transactions = " + str(total)
+
+class HRM:
+    def __init__(self,employees):
+        self.employees = employees
+
+    def generate_report(self):
+        name = "" 
+        for i in self.employees:
+            if i.__salary_status == "unpaid":
+                name = name + i.__name + ""
+                return "HRM Report: Unpaid Employees = " + name
+
+class production:
+    def __init__(self,inventory):
+        self.inventory = inventory
+
+    def generate_report(self):
+        low =""
+        for item in self.inventory.stock:
+            if self.inventory.stock[item] < 10:
+                low = low + item + ", "
+        return "Production Report: Low Stock Items = " + low
     
