@@ -13,6 +13,25 @@ def save_file(filename, data):
     json.dump(data, f, indent=3)
     f.close()
 
+def display_history():
+    if len (history) == 0:
+        print("Belum ada transaksi")
+        return
+    for i in history:
+        print ('ID: {i["id"]}, Description: {i["description"]}, Status: {i["total"]}')
+        id = input("Please input your id to mark as paid: ")
+        for i in history:
+            if i["id"] == id and i["status"] == "unpaid":
+                i["status"] = "paid"
+                if i["type"] == "topup":
+                    inventory.update(i["ref"], -1)
+                else:
+                    account[i["ref"]]["status"] = "sold"
+                save_all()
+                print (id,"has been marked as paid")
+
+    
+
 def show_menu():
     print("="*10 +" KASIR TOP UP "+"="*10)
     print("1. Top up Game")
