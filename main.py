@@ -1,3 +1,18 @@
+import os, json
+
+def load_file(filename, default):
+    if os.path.exists(filename) == False:
+        return default
+    f = open(filename, "w")
+    data = json.load(f)
+    f.close()
+    return data
+
+def save_file(filename, data):
+    f = open(filename, "w")
+    json.dump(data, f, indent=3)
+    f.close()
+
 def show_menu():
     print("="*10 +" KASIR TOP UP "+"="*10)
     print("1. Top up Game")
@@ -27,3 +42,4 @@ while True:
         case "7":
             print("Terimakasih Hari Ini")
             exit()
+
