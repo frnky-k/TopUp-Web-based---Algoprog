@@ -1,5 +1,5 @@
 import os, json
-from classs import transaction,employee,inventory,manage,cashier,finance,HRM,production
+from classs import transaction,employee,inventory,manager,cashier,finance,HRM,production
 from sorting_updated import insertion_sort, selection_sort, bubble_sort, merge_sort
 
 #print receipt
@@ -220,7 +220,7 @@ def show_report():
     for i in report:
         print (i.get_report())
 
-    daily_sales = [("monday",250000)("Tue",670000),("Wed",760000)]
+    daily_sales = [("monday",250000),("Tue",670000),("Wed",760000)]
     supplier = [("Digi voucher",5000),("Top Supply",100),("Game Store",6700)]
     outlet = [("Jakarta",10),("Bandung",2),("Bekasi",1)]
 
@@ -235,27 +235,37 @@ def show_report():
         print ("Branch Stock:",merge_sort(outlet))
     
     
+def main():
+    user = login(users)
+    if user == None:
+        print("Access denied, you are not registered")
+    else:
+        if user["role"] == "manager":
+            person = manager(name=user["name"])
+        else:
+            person = cashier(user["name"])
+        print("WELCOME", person.name)
+    while True:
+        show_menu()
+        choice = input("Masukkan Nomor Menu: ")
+        match choice:
+            case "1":
+                top_up(person.name)
+            case "2":
+                check_accounts()
+            case "3":
+                buy_account()
+            case "4":
+                add_account()
+            case "5":
+                display_history()
+            case "6":
+                if person.see_report():
+                    show_report()
+                else:
+                    print("Only manager can see the report")
+            case "7":
+                print("GOOD JOB, Thank You for Today")
+                break
 
-
-
-
-while True:
-    show_menu()
-    choice = input("Masukkan Nomor Menu: ")
-    match choice:
-        case "1":
-            pass
-        case "2":
-            pass
-        case "3":
-            pass
-        case "4":
-            pass
-        case "5":
-            display_history()
-        case "6":
-            pass
-        case "7":
-            print("Terimakasih Hari Ini")
-            exit()
-
+main()
