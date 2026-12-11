@@ -44,6 +44,7 @@ def show_report():
     supplier = [("Digi voucher",5000),("Top Supply",100),("Game Store",6700)]
     outlet = [("Jakarta",10),("Bandung",2),("Bekasi",1)]
     
+    
 
 def show_menu():
     print("="*10 +" KASIR TOP UP "+"="*10)
