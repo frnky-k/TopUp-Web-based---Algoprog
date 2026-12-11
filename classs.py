@@ -24,9 +24,9 @@ class transaction:
 
 class employee:
     def __init__(self,name,hours,salary_status):
-        self.__name = name
-        self.__hours = hours
-        self.__salary_status = salary_status
+        self.name = name
+        self.hours = hours
+        self.salary_status = salary_status
 
 class inventory:
     def __init__(self,stock):
@@ -36,7 +36,7 @@ class inventory:
         self.stock[item]=self.stock.get(item,0)+amount
 
     def check(self,item):
-        return self.stock.get(item,0)
+        return self.stock.get(item,0) > 0
 
 class user:
     def __init__(self,name):
@@ -71,8 +71,8 @@ class HRM:
     def generate_report(self):
         name = "" 
         for i in self.employees:
-            if i.__salary_status == "unpaid":
-                name = name + i.__name + ""
+            if i.salary_status == "unpaid":
+                name = name + i.name + ""
                 return "HRM Report: Unpaid Employees = " + name
 
 class production:
