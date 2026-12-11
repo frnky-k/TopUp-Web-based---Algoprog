@@ -142,6 +142,57 @@ def top_up(cashier):
     history.append({"id":id, "description":description, "total":t.get_total(), "status":t.get_status(), "type": "topup", "ref":key})
     save_all()
 
+def check_accounts():
+    for i in range(len(account)):
+        a = account[i]
+        print(i+1, "["+ a["status"]+"]", a["game"], "-", a["description"], "- Rp.", a["price"])
+
+def buy_account(cashier):
+    check_accounts()
+    number = input("Account number to buy (0 to cancel): ")
+    if number.isdigit() == False:
+        return
+    number = int(number) - 1
+    if number < 0 or number >= len(account):
+        return
+    if account[number]["status"] != "available":
+        print("Account is not available")
+        return
+
+    name = input("customer name: ")
+    if name == "":
+        return
+    m = choose("Payment method: ", methods)
+    if m ==-1:
+        return
+    money = input("Money received (0 if not paid yet): ")
+    if money.isdigit() == False:
+        return
+    money = int(money)
+
+    a = account[number]
+    id = "RTX" + str(len(history) + 1)
+    description = name + "buy account" + a["game"] + " (" + a["description"] + ") " + methods[m] + ", " + methods[m] + ", cashier " + cashier
+    t = transaction(id, description, a["price"])
+    a["status"] = "booked"
+    if money > t.get_total():
+        t.pay()
+    print_receipt(t, money=money)
+    history.append({"id":id, "description":description, "total":t.get_total(), "status":t.get_status(), "type": "account", "ref":number})
+    save_all()
+
+def add_account():
+    game_list = list(games)
+    g = choose("Choose game: ", game_list)
+    if g == -1:
+        return
+    description = input("Account description [rank, skin, level]:")
+    price = input("Account Price (Rp.): ")
+    if description == "" or price.isdigit() == False:
+        return
+    account.append({"game":game_list[g], "descripton":description, "price":int(price), "status":"available"})
+    save_all()
+    print("Account added")
 
 def display_history():
     if len (history) == 0:
