@@ -1,19 +1,3 @@
-"""
-Kumpulan algoritma sorting (pengurutan dari nilai terkecil ke terbesar).
-
-Format data:
-- insertion_sort, selection_sort, merge_sort:
-  list berisi tuple, misalnya ("Senin", 120) atau ("Supplier A", 5000).
-  Secara default, pengurutan menggunakan elemen tuple indeks ke-1.
-- bubble_sort:
-  list berisi objek yang memiliki atribut .hours.
-  Secara default, pengurutan menggunakan atribut hours.
-
-Semua fungsi mengubah urutan list yang diberikan, kecuali merge_sort
-yang mengembalikan list baru dan tidak mengubah list asli.
-"""
-
-
 def insertion_sort(data, key=None):
     """Mengurutkan data dengan Insertion Sort; hasilnya mengubah list asli."""
     if key is None:
