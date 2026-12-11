@@ -1,4 +1,5 @@
 import os, json
+from classs import Transaction,employee,inventory,manage,cashier,finance,HRM,production
 
 def load_file(filename, default):
     if os.path.exists(filename) == False:
@@ -30,6 +31,18 @@ def display_history():
                 save_all()
                 print (id,"has been marked as paid")
 
+def show_report():
+    employee = []
+    for i in user:
+        employee.append(employee(i["name"],i["hours"],i["salary_status"]))
+
+    report = [finance(history),HRM(employee),production(inventory)]
+    for i in report:
+        print (i.get_report())
+
+    daily_sales = [("monday",250000)("Tue",670000),("Wed",760000)]
+    supplier = [("Digi voucher",5000),("Top Supply",100),("Game Store",6700)]
+    outlet = [("Jakarta",10),("Bandung",2),("Bekasi",1)]
     
 
 def show_menu():
@@ -55,7 +68,7 @@ while True:
         case "4":
             pass
         case "5":
-            pass
+            display_history()
         case "6":
             pass
         case "7":
