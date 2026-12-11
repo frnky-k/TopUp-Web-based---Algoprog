@@ -43,6 +43,17 @@ def show_report():
     daily_sales = [("monday",250000)("Tue",670000),("Wed",760000)]
     supplier = [("Digi voucher",5000),("Top Supply",100),("Game Store",6700)]
     outlet = [("Jakarta",10),("Bandung",2),("Bekasi",1)]
+
+    insertion_sort(daily_sales)
+    print ("Daily Sales Report",daily_sales)
+    selection_sort(supplier)
+    print ("Cheapest Supplier: ",supplier)
+    bubble_sort(employee)
+    print ("employee hours (bubble sort):")
+    for i in employee:
+        print (" ",i.name,i.hours,"hours")
+        print ("Branch Stock:",merge_sort(branches))
+    
     
     
 
