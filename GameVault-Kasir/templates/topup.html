@@ -1,0 +1,12 @@
+<h2>Top Up Game</h2>
+<p class="bad">{{pesan}}</p>
+<form method="post" action="/topup">
+  <label>Nama pelanggan</label><input name="nama" required>
+  <label>Paket</label><select name="paket" id="pilih">{{paket}}</select>
+  <label>User ID</label><input name="uid" required>
+  <label>Server / Zone ID (kosongkan jika tidak ada)</label><input name="server">
+  <label>Metode bayar</label><select name="metode">{{metode}}</select>
+  <label>Uang diterima (0 jika belum bayar)</label><input name="uang" type="number" min="0" value="0" id="uang" required>
+  <p>Total (termasuk biaya admin): <b id="total">-</b></p>
+  <button>Proses</button>
+</form>
