@@ -61,10 +61,6 @@ def bubble_sort(data, key=None):
 
 
 def merge_sort(data, key=None):
-    """
-    Mengurutkan data dengan Merge Sort dan mengembalikan list baru.
-    List asli tidak diubah.
-    """
     if key is None:
         key = lambda item: item[1]
 
@@ -88,38 +84,8 @@ def merge_sort(data, key=None):
             result.append(right[right_index])
             right_index += 1
 
-    # Tambahkan sisa elemen dari bagian yang belum habis.
+    
     result.extend(left[left_index:])
     result.extend(right[right_index:])
 
     return result
-
-
-if __name__ == "__main__":
-    # Contoh 1: Insertion Sort - penjualan per hari.
-    sales = [("Senin", 120), ("Rabu", 90), ("Selasa", 150)]
-    print("Insertion Sort:", insertion_sort(sales.copy()))
-
-    # Contoh 2: Selection Sort - harga dari setiap supplier.
-    suppliers = [("Supplier A", 5000), ("Supplier B", 3500), ("Supplier C", 4200)]
-    print("Selection Sort:", selection_sort(suppliers.copy()))
-
-    # Contoh 3: Bubble Sort - jam kerja karyawan.
-    class Employee:
-        def __init__(self, name, hours):
-            self.name = name
-            self.hours = hours
-
-        def __repr__(self):
-            return f"{self.name} ({self.hours} jam)"
-
-    employees = [
-        Employee("Andi", 8),
-        Employee("Budi", 5),
-        Employee("Citra", 7),
-    ]
-    print("Bubble Sort:", bubble_sort(employees.copy()))
-
-    # Contoh 4: Merge Sort - stok setiap cabang.
-    branches = [("Cabang A", 25), ("Cabang B", 10), ("Cabang C", 18)]
-    print("Merge Sort:", merge_sort(branches))
