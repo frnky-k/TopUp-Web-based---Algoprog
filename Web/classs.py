@@ -62,7 +62,7 @@ class finance:
         for i in self.history:
             if i["status"] =="paid":
                 total = total + i["total"]
-                return "Finance Report: Total Paid Transactions = " + str(total)
+        return "Finance Report: Total Paid Transactions = " + str(total)
 
 class HRM:
     def __init__(self,employees):
@@ -73,7 +73,7 @@ class HRM:
         for i in self.employees:
             if i.salary_status == "unpaid":
                 name = name + i.name + ""
-                return "HRM Report: Unpaid Employees = " + name
+        return "HRM Report: Unpaid Employees = " + name
 
 class production:
     def __init__(self,inventory):

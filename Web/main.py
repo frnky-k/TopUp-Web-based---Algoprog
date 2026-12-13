@@ -61,7 +61,7 @@ methods = ["Cash", "Qris", "GoPay", "OVO", "DANA", "Bank Transfer"]
 def read_file(path):
     f = open(path, "r")
     text = f.read()
-    f.close
+    f.close()
     return text
 
 def fill(filename, values):
@@ -73,9 +73,9 @@ def fill(filename, values):
 def page(filename, values):
     nav = ""
     if person != None:
-        nav = "Cashier: " + escape(person.name) + ' <a href="/">Menu</a> <a href="/history">History</a> '
+        nav = "Cashier: " + escape(person.name) + ' <a href="/">Menu</a> <a href="/riwayat">History</a> '
         if person.see_report():
-            nav += ' <a href="/report">Report</a> '
+            nav += ' <a href="/laporan">Report</a> '
         nav += '<a href="/logout">Log out</a>'
     return fill('base.html', {'nav':nav, 'isi':fill(filename, values)})
 
@@ -106,9 +106,9 @@ def topup_page(message):
     package = "" 
     for game in games:
         for item in games[game]:
-            text = game + "-" + item + "-" + "Rp. " + str(games[games[item]])
+            text = game + "-" + item + "-" + "Rp" + str(games[game][item])
             package += option(game + " | " + item, text)
-    return page("topup.html", {"message":message, "package":package, "metohd": method_option()})
+    return page("topup.html", {"message":message, "package":package, "method": method_option()})
 
 def account_page(chosen_game, message):
     rows =""
@@ -117,17 +117,17 @@ def account_page(chosen_game, message):
         a = account[number]
         if chosen_game != "" and a["game"] != chosen_game:
             continue
-        rows += table_row(a["game"], a["description"], "Rp." + str(a["price"]), a["status"])
+        rows += table_row([a["game"], a["description"], "Rp" + str(a["price"]), a["status"]])
         if a["status"] == "available":
-            choice += option(number, a["game"], + "-" + a["description"])
-    return page("akun.html", {"game":option("", "All Games") + game_option(), "row": rows, "message":message, "account":choice, "method":method_option()})
+            choice += option(number, a["game"] + " - " + a["description"] + " - " + "Rp" + str(a["price"]))
+    return page("akun.html", {"game":option("", "All Games") + game_option(), "row": rows, "message":message, "akun":choice, "method":method_option()})
 
 def receipt_page(t, money):
     if t.get_status() == "paid":
         info = "PAID<br>Money received: Rp" + str(money) + "<br>Change: Rp" + str(money - t.get_total())
     else:
         info = "UNPAID<br>Money received: Rp" + str(money) + "<br>Missing: Rp" + str(t.get_total() - money)
-    return page("struk.html", {"code":t.get_id(), "order":escape(t.get_description()), "total":t.get_total(), "info":info})
+    return page("struk.html", {"kode":t.get_id(), "pesanan":escape(t.get_description()), "total":t.get_total(), "keterangan":info})
 
 def history_page():
     rows = ""
@@ -165,9 +165,9 @@ def report_page():
         supplier_row += table_row(s)
     employees_row = ""
     for e in employees:
-        employees += table_row(e.name, e.hours)
+        employees += table_row([e.name, e.hours])
     outlet_row = ""
-    for o in employees:
+    for o in merge_sort(outlet):
         employees += table_row(o)
     return page("laporan.html", {"laporan": reports, "penjualan": sales_row, "supplier": supplier_row,
                                  "karyawan": employees_row, "cabang": outlet_row})
@@ -187,7 +187,7 @@ def login(name, password):
     return False
 
 def finished_sales(kind, ref):
-    if kind == None:
+    if kind == "topup":
         Inventory.update(ref, -1)
     else:
         account[ref]["status"] = "sold"
@@ -195,10 +195,10 @@ def finished_sales(kind, ref):
 def process_sales(description, price, money, kind, ref):
     id = "RTX" + str(len(history) + 1)
     t = transaction(id, price, description)
-    if money > t.get_total():
+    if money >= t.get_total():
         t.pay()
         finished_sales(kind, ref)
-    history.append({"id":id, "description":description, "total":t.get_total(), "status":t.get_status(), "type": "topup", "ref":ref})
+    history.append({"id":id, "description":description, "total":t.get_total(), "status":t.get_status(), "type": kind, "ref":ref})
     save_all()
     return receipt_page(t, money=money)
     
@@ -210,7 +210,7 @@ def process_topup(form):
         return topup_page("Player ID must be a number")
     if not Inventory.check(key):
         return topup_page("Out of Stock")
-    description = (form["name"] + "top up" + game + " " + item + ", ID" + form["uid"] + " " + form.get("server", "") + ", " + form["methods"] + ", cashier " + person.name)
+    description = (form["nama"] + " top up " + game + " " + item + ", ID" + form["uid"] + " " + form.get("server", "") + ", " + form["metode"] + ", cashier: " + person.name)
     return  process_sales(description, games[game][item], int(form["uang"]), "topup", key)
 
 def process_account(form):
@@ -218,7 +218,7 @@ def process_account(form):
         return account_page("", "Choose an account and enter the money as a number")
     number = int(form["akun"])
     a = account[number]
-    if a["status"] == "available":
+    if a["status"] != "available":
         return account_page("", "account is not available")
     a["status"] = "booked"
     description = (form["nama"] + " buy account " + a["game"] + " (" + a["description"] + "), "
@@ -267,7 +267,7 @@ class Handler(BaseHTTPRequestHandler):
             form[key] = data[key][0]
         return form
 
-    def _GET(self):
+    def do_GET(self):
         global person
         url = urlparse(self.path)
 
@@ -295,4 +295,28 @@ class Handler(BaseHTTPRequestHandler):
             self.send(report_page())
         else:
             self.send(page("menu.html", {}))
+    def do_POST(self):
+        form = self.read_form()
+
+        if self.path == "/login":
+            if login(form.get("name", ""), form.get("pin", "")):
+                self.redirect("/")
+            else:
+                self.send(page("login.html", {"message":"Wrong name or password"}))
+        elif person == None:
+            self.redirect("/login")
+        elif self.path == "/topup":
+            self.send(process_topup(form))
+        elif self.path == "/akun":
+            self.send(process_account(form))
+        elif self.path == "/tambah":
+            self.send(add_account(form))
+        elif self.path == "/lunasi":
+            mark_paid(form["kode"])
+            self.send(history_page())
+        else:
+            self.redirect("/")
+
+print("Open http://localhost:8000")
+HTTPServer(("localhost", 8000), Handler).serve_forever()
         
