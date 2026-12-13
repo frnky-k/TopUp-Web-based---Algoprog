@@ -4,6 +4,7 @@ from html import escape
 import os, json
 from classs import transaction,employee,inventory,manager,cashier,finance,HRM,production
 from sorting_updated import insertion_sort, selection_sort, bubble_sort, merge_sort
+from datetime import date
 
 def load_file(filename, default):
     if os.path.exists(filename) == False:
@@ -150,7 +151,13 @@ def report_page():
     for r in [finance(history), HRM(employees), production(Inventory)]:
         reports += "<p>" + escape(str(r.generate_report())).replace("\n", "<br>") + "</p>"
 
-    daily_sales = [("monday",250000),("Tue",670000),("Wed",760000)]
+    total_per_day = {}
+    for i in history:
+        if i["status"] == "paid" and "date" in i:
+            day = i["date"]
+            total_per_day[day] = total_per_day.get(day, 0) + i["total"]
+    daily_sales = list(total_per_day.items())
+
     supplier = [("Digi voucher",5000),("Top Supply",100),("Game Store",6700)]
     outlet = [("Jakarta",10),("Bandung",2),("Bekasi",1)]
     insertion_sort(daily_sales)
@@ -165,10 +172,10 @@ def report_page():
         supplier_row += table_row(s)
     employees_row = ""
     for e in employees:
-        employees += table_row([e.name, e.hours])
+        employees_row += table_row([e.name, e.hours])
     outlet_row = ""
     for o in merge_sort(outlet):
-        employees += table_row(o)
+        outlet_row += table_row(o)
     return page("laporan.html", {"laporan": reports, "penjualan": sales_row, "supplier": supplier_row,
                                  "karyawan": employees_row, "cabang": outlet_row})
 
@@ -198,7 +205,7 @@ def process_sales(description, price, money, kind, ref):
     if money >= t.get_total():
         t.pay()
         finished_sales(kind, ref)
-    history.append({"id":id, "description":description, "total":t.get_total(), "status":t.get_status(), "type": kind, "ref":ref})
+    history.append({"id":id, "description":description, "total":t.get_total(), "status":t.get_status(), "type": kind, "ref":ref, "date":str(date.today())})
     save_all()
     return receipt_page(t, money=money)
     
