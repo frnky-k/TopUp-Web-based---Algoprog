@@ -1,5 +1,4 @@
 def insertion_sort(data, key=None):
-    """Mengurutkan data dengan Insertion Sort; hasilnya mengubah list asli."""
     if key is None:
         key = lambda item: item[1]
 
@@ -18,7 +17,7 @@ def insertion_sort(data, key=None):
 
 
 def selection_sort(data, key=None):
-    """Mengurutkan data dengan Selection Sort; hasilnya mengubah list asli."""
+
     if key is None:
         key = lambda item: item[1]
 
@@ -38,7 +37,7 @@ def selection_sort(data, key=None):
 
 
 def bubble_sort(data, key=None):
-    """Mengurutkan objek berdasarkan .hours secara default; mengubah list asli."""
+
     if key is None:
         key = lambda employee: employee.hours
 
