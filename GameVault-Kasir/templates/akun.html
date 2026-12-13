@@ -1,0 +1,19 @@
+<h2>Stok Akun</h2>
+<p class="bad">{{pesan}}</p>
+<form method="get" action="/akun">
+  <label>Filter game</label>
+  <select name="game" id="filter-game">{{game}}</select>
+</form>
+<table>
+  <tr><th>Game</th><th>Deskripsi</th><th>Harga</th><th>Status</th></tr>
+  {{baris}}
+</table>
+<h3>Beli Akun</h3>
+<form method="post" action="/akun">
+  <label>Nama pelanggan</label><input name="nama" required>
+  <label>Pilih akun</label><select name="akun" id="pilih">{{akun}}</select>
+  <label>Metode bayar</label><select name="metode">{{metode}}</select>
+  <label>Uang diterima (0 jika belum bayar)</label><input name="uang" type="number" min="0" value="0" id="uang" required>
+  <p>Total (termasuk biaya admin): <b id="total">-</b></p>
+  <button>Beli</button>
+</form>
